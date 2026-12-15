@@ -1,0 +1,32 @@
+class Solution {
+    public String mergeAlternately(String word1, String word2) {
+        int length = 0;
+        String ans = "";
+        String largestWord = "";
+
+
+        if (word1.length() <= word2.length()) {
+            length = word1.length();
+            largestWord = word2;
+        }
+        else {
+            length = word2.length();
+            largestWord = word1;
+        }
+        
+        // first letter of word1 then word2, second letter of word1 then word2
+        // continue until length of shortest word
+        for (int i = 0; i < length; ++i) {
+            ans += word1.charAt(i);
+            ans += word2.charAt(i);
+        }
+
+        // then take longest words, start at next letter that we last stopped at and keep going
+        for (int i = length; i < largestWord.length(); ++i) {
+            ans += largestWord.charAt(i);
+        }
+
+        return ans;
+
+    }
+}
