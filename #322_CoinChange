@@ -1,0 +1,33 @@
+class Solution {
+    public int coinChange(int[] coins, int amt) {
+        // create the dp array
+        int[] dp = new int[amt + 1];
+
+        // populate it with 'inf'
+        for (int i = 0; i <= amt; ++i) {
+            dp[i] = amt + 1;
+        }
+
+        // starting at the smallest subproblem
+        dp[0] = 0;
+
+        // finding solution for amt > 0
+        for (int i = 1; i <= amt; ++i) {
+            for (int c : coins) {
+                if (i - c >= 0) {
+                    // dp relations
+                    dp[i] = Math.min(dp[i], 1 + dp[i-c]);
+                }
+                
+            }
+        }
+        
+        // checks if it is right, and if it is not then return -1
+        if (dp[amt] != amt + 1) {
+            return dp[amt];
+        }
+        else {
+            return -1;
+        }
+    }
+} 
