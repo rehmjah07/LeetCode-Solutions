@@ -1,0 +1,19 @@
+class Solution {
+    public List<Integer> findDisappearedNumbers(int[] nums) {
+        int n = nums.length;
+        int[] t = new int[n];
+        List<Integer> a = new ArrayList<Integer>();
+
+        for (int i = 0; i < n; ++i) {
+            ++t[nums[i] - 1];
+        }
+
+        for (int i = 0; i < n; ++i) {
+            if (t[i] == 0) {
+                a.add(i + 1);
+            }
+        }
+
+        return a;
+    }
+}
