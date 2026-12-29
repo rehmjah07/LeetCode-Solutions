@@ -1,0 +1,22 @@
+class Solution {
+    public List<String> buildArray(int[] target, int n) {
+        int max = target[target.length - 1];
+        String push = "Push";
+        String pop = "Pop";
+        HashSet<Integer> t = new HashSet<Integer>();
+        List<String> a = new ArrayList<String>();
+
+        for (int i: target) {
+            t.add(i);
+        }
+
+        for (int i = 1; i <= max; ++i) {
+            a.add(push);
+            if (!(t.contains(i))) {
+                a.add(pop);
+            }
+        }
+
+        return a;
+    }
+}
